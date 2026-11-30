@@ -64,3 +64,10 @@ body {
 .text-brand-ink  { color: var(--brand-ink); }
 .border-brand    { border-color: var(--brand); }
 .hover\:bg-brand-dark:hover { background-color: var(--brand-ink); }
+
+/* Print / PDF export (Reports page) */
+@media print {
+  body { background: #fff !important; }
+  .shadow { box-shadow: none !important; border: 1px solid #e5e7eb; }
+  @page { margin: 12mm; }
+}

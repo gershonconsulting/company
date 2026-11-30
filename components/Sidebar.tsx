@@ -67,7 +67,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="flex-shrink-0 bg-white text-slate-600 border-r flex flex-col sticky top-0 h-screen"
+      className="flex-shrink-0 bg-white text-slate-600 border-r flex flex-col sticky top-0 h-screen print:hidden"
       style={{ width: 250, borderColor: "var(--side-line)" }}
     >
       {/* Brand block: <Product> big + BY GERSHON.AI eyebrow */}
