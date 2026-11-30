@@ -7,6 +7,7 @@ Updated 2026-11-30. Version in main after PR #7: 1.0.55 (deploy workflow then au
 - v1.0.55: indigo leftovers replaced by brand red #FE1B04 / neutral slate (PR #7)
 
 ## Open
+- ❌ 2026-12-01 nightly: #11 (389ea32) bumped to 1.0.62 (52d6358) but live stayed 1.0.61 on both Pages projects. next build + next-on-pages pass locally on Node 20 and 22 (worker ~0.8 MB gz), so no repo cause found; this line is a redeploy trigger.
 - tsc --noEmit: 20 errors, identical on main and PR (pre-existing, not introduced); next build passes
 - Old unified-design PR #2 and HANDOFF-only PR #4 closed as obsolete
 
