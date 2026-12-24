@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "paths": { "@/*": ["./*"], "@cloudflare/next-on-pages": ["./tests/stubs/next-on-pages.ts"] }
+  }
+}
