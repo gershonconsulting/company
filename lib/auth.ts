@@ -1,4 +1,4 @@
-// Session auth for company.gershonCRM.com
+// Session auth for company.gershon.ai
 //
 // Dependency-free, edge-runtime only (Web Crypto + the SETTINGS KV namespace).
 //

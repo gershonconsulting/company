@@ -1,5 +1,6 @@
 import { NextResponse, NextRequest } from "next/server";
 import { getConfig } from "@/lib/config";
+import { SITE_HOST, SITE_ORIGIN } from "@/lib/site";
 import {
   fetchPipelineBoxes, fetchPipelineSchema,
   buildPriorityMapping, resolvePipelineKey, computeBreakdown,
@@ -252,8 +253,8 @@ ${momentumBlock(a.momentum)}
 
       <!-- Footer -->
       <tr><td style="padding:24px 28px;background:#f8fafc;border-top:1px solid #eef0f4;font-size:12px;color:#94a3b8;text-align:center;margin-top:20px;">
-        <a href="https://company.gershoncrm.com/" style="color:#FE1B04;font-weight:700;text-decoration:none;">Open the dashboard →</a><br>
-        <span style="margin-top:6px;display:inline-block;">company.gershonCRM.com · sent automatically every Monday</span>
+        <a href="${SITE_ORIGIN}/" style="color:#FE1B04;font-weight:700;text-decoration:none;">Open the dashboard →</a><br>
+        <span style="margin-top:6px;display:inline-block;">${SITE_HOST} · sent automatically every Monday</span>
       </td></tr>
     </table>
   </td></tr>

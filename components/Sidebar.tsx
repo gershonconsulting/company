@@ -7,6 +7,7 @@ import {
   DollarSign, Target, Settings as SettingsIcon, Sparkles, LogOut, FileBarChart, ListTodo,
 } from "lucide-react";
 import { APP_VERSION, RELEASE_DATE } from "@/lib/version";
+import { SITE_HOST } from "@/lib/site";
 import { useDemo } from "@/lib/demo-context";
 
 type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number; className?: string }>; match: (p: string) => boolean };
@@ -170,7 +171,7 @@ export default function Sidebar() {
 
         {/* Domain */}
         <div className="text-center text-[0.72rem] text-slate-400 pt-1.5 pb-1">
-          company.gershoncrm.com
+          {SITE_HOST}
         </div>
       </div>
     </aside>

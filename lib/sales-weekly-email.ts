@@ -1,5 +1,6 @@
 // HTML email for the Monday sales report. See lib/sales-weekly.ts.
 import type { SalesWeekly, LeadRow, JobStatus } from "./sales-weekly";
+import { SITE_HOST, SITE_ORIGIN } from "./site";
 
 // ── Rendering ───────────────────────────────────────────────────────────────────────────
 
@@ -136,8 +137,8 @@ export function renderSalesWeeklyHTML(r: SalesWeekly): string {
       ${jobCard(3, "Close leads", c.status, r.focus.job === "close", closeBody)}
 
       <tr><td style="padding:24px 28px;background:#f8fafc;border-top:1px solid #eef0f4;font-size:12px;color:#94a3b8;text-align:center;">
-        <a href="https://company.gershoncrm.com/" style="color:#FE1B04;font-weight:700;text-decoration:none;">Open the dashboard →</a><br>
-        <span style="margin-top:6px;display:inline-block;">company.gershonCRM.com · Streak pipeline · sent automatically every Monday</span>
+        <a href="${SITE_ORIGIN}/" style="color:#FE1B04;font-weight:700;text-decoration:none;">Open the dashboard →</a><br>
+        <span style="margin-top:6px;display:inline-block;">${SITE_HOST} · Streak pipeline · sent automatically every Monday</span>
       </td></tr>
     </table>
   </td></tr>
