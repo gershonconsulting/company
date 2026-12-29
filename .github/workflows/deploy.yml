@@ -40,7 +40,7 @@ jobs:
       - name: Build for Cloudflare Pages
         run: npx @cloudflare/next-on-pages
 
-      - name: Deploy to gershon-company (production - bound to company.gershoncrm.com)
+      - name: Deploy to gershon-company (production - bound to company.gershon.ai and company.gershoncrm.com)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

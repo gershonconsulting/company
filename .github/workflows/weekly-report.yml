@@ -17,7 +17,7 @@ jobs:
           KEY: ${{ secrets.REPORT_TRIGGER_KEY }}
         run: |
           if [ -z "$KEY" ]; then echo "REPORT_TRIGGER_KEY secret is not set on this repo." >&2; exit 1; fi
-          RESP=$(curl -sS -o /tmp/resp.json -w "%{http_code}" -H "X-Report-Key: $KEY" "https://company.gershoncrm.com/api/reports/weekly")
+          RESP=$(curl -sS -o /tmp/resp.json -w "%{http_code}" -H "X-Report-Key: $KEY" "https://company.gershon.ai/api/reports/weekly")
           echo "HTTP $RESP"; cat /tmp/resp.json
           [ "$RESP" = "200" ]
       - name: Trigger Monday sales report (sales@gershonconsulting.com)
@@ -25,6 +25,6 @@ jobs:
         env:
           KEY: ${{ secrets.REPORT_TRIGGER_KEY }}
         run: |
-          RESP=$(curl -sS -o /tmp/sales.json -w "%{http_code}" -H "X-Report-Key: $KEY" "https://company.gershoncrm.com/api/reports/sales-weekly")
+          RESP=$(curl -sS -o /tmp/sales.json -w "%{http_code}" -H "X-Report-Key: $KEY" "https://company.gershon.ai/api/reports/sales-weekly")
           echo "HTTP $RESP"; cat /tmp/sales.json
           [ "$RESP" = "200" ]
