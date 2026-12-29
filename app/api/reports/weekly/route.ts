@@ -1,5 +1,6 @@
 import { NextResponse, NextRequest } from "next/server";
 import { getConfig } from "@/lib/config";
+import { cronKeyOk } from "@/lib/cron-key";
 import {
   fetchPipelineBoxes, fetchPipelineSchema,
   buildPriorityMapping, resolvePipelineKey, computeBreakdown,
@@ -26,11 +27,13 @@ async function run(req: NextRequest) {
     const queryKey  = url.searchParams.get("key") ?? "";
     const expected  = config.REPORT_TRIGGER_KEY ?? "";
 
-    if (!expected) {
-      return NextResponse.json({ error: "REPORT_TRIGGER_KEY not set in /settings" }, { status: 400 });
-    }
-    if (headerKey !== expected && queryKey !== expected) {
-      return NextResponse.json({ error: "Unauthorized (send X-Report-Key header or ?key=)" }, { status: 401 });
+    if (!cronKeyOk(req)) {
+      if (!expected) {
+        return NextResponse.json({ error: "REPORT_TRIGGER_KEY not set in /settings" }, { status: 400 });
+      }
+      if (headerKey !== expected && queryKey !== expected) {
+        return NextResponse.json({ error: "Unauthorized (send X-Report-Key header or ?key=)" }, { status: 401 });
+      }
     }
 
     const apiKey      = config.STREAK_API_KEY;

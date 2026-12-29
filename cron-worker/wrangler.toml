@@ -1,0 +1,11 @@
+# Cloudflare Worker "gershon-company-cron": Company's Monday reports (Pages has no cron, and the
+# GitHub timer failed on every run without its key). Deployed by .github/workflows/deploy-cron.yml,
+# which also creates the COMPANY_CRON_KEY secret.
+name = "gershon-company-cron"
+main = "worker.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+[triggers]
+# Must match the keys of SCHEDULE in worker.mjs exactly.
+crons = ["5 11 * * MON", "5 12 * * MON"]

@@ -3,9 +3,9 @@ name: Weekly pipeline + sales reports
 # Sends the weekly Company pipeline report (recipient set in Settings —
 # report@gershonconsulting.com) every Monday 08:00 New York time.
 # Needs repo secret REPORT_TRIGGER_KEY (value shown to admins on /settings).
+# GitHub timer off (2026-12-29): Cloudflare Worker gershon-company-cron (cron-worker/) sends both
+# reports Mondays 7:05 AM New York. The Run button below still works.
 on:
-  schedule:
-    - cron: "0 12 * * MON"
   workflow_dispatch:
 
 jobs:
