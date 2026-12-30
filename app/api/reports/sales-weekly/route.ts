@@ -51,7 +51,7 @@ async function run(req: NextRequest) {
     const exact     = await recordAndReadExact(boxes, now);
     const report    = computeSalesWeekly(boxes, schema, mapping, momentum, exact, now);
 
-    const subject = `GC Sales Weekly · Focus: ${report.focus.title} · ${report.nextLabel}`;
+    const subject = `Company by Gershon.AI - Gershon Consulting - Sales weekly ${report.nextLabel} - Focus: ${report.focus.title}`;
     const html    = renderHTML(report);
 
     if (url.searchParams.get("preview") === "1") {
