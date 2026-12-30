@@ -71,7 +71,7 @@ async function run(req: NextRequest) {
     const rmPrev = analytics.monthlyRemoved.at(-2)?.count ?? 0;
     const activeFollowUpCount = Math.round((breakdown.nextDueDatePct / 100) * breakdown.total);
 
-    const subject = `Gershon.AI Company — Weekly Pipeline Report · ${week}`;
+    const subject = `Company by Gershon.AI - Gershon Consulting - Weekly pipeline report ${week} - ${newNow} new this month · ${clNow} reached closing`;
     const html    = renderHTML({
       week,
       monthLabel,
