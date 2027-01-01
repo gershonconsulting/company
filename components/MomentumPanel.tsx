@@ -47,7 +47,7 @@ function MetricCard({ m, data }: { m: MomentumMetric; data: Momentum["weeks"] })
   const chart = data.map((w, i) => ({ label: w.label, value: w[m.key], recent: i >= recentFrom, range: `${w.start} → ${w.end}` }));
   const recentColor = m.status === "slowing" || m.status === "softening" ? s.color : "#64748b";
   return (
-    <div className="bg-white rounded-xl shadow p-5 border-t-4" style={{ borderTopColor: s.color }}>
+    <div data-ga-tile className="bg-white rounded-xl shadow p-5 border-t-4" style={{ borderTopColor: s.color, ["--ga-fill" as string]: s.color }}>
       <div className="flex items-center gap-2 mb-1 text-gray-700" style={{ color: s.color }}>
         {ICON[m.key]}
         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">{m.label}</p>
@@ -55,7 +55,7 @@ function MetricCard({ m, data }: { m: MomentumMetric; data: Momentum["weeks"] })
       {m.coverage ? (
         <>
           <div className="flex items-baseline gap-2 flex-wrap">
-            <p className="text-3xl font-extrabold text-gray-900 tracking-tight tabular-nums">{m.coverage.pct30}%</p>
+            <p data-ga-value className="text-3xl font-extrabold text-gray-900 tracking-tight tabular-nums">{m.coverage.pct30}%</p>
             <p className="text-sm text-gray-500">of leads touched in 30 days</p>
           </div>
           <p className="text-sm text-gray-500 mt-0.5">
@@ -67,7 +67,7 @@ function MetricCard({ m, data }: { m: MomentumMetric; data: Momentum["weeks"] })
       ) : (
         <>
       <div className="flex items-baseline gap-2 flex-wrap">
-          <p className="text-3xl font-extrabold text-gray-900 tracking-tight tabular-nums">{m.recentPerWeek}</p>
+          <p data-ga-value className="text-3xl font-extrabold text-gray-900 tracking-tight tabular-nums">{m.recentPerWeek}</p>
           <p className="text-sm text-gray-500">/ week now</p>
         </div>
         <p className="text-sm text-gray-500 mt-0.5">

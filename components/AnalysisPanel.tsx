@@ -19,6 +19,7 @@ function Funnel({ funnel, total }: { funnel: FunnelStage[]; total: number }) {
           </div>
           <div className="flex-1 h-7 bg-gray-100 rounded-md overflow-hidden relative">
             <div
+              data-ga-grow
               className={`h-full transition-all ${f.isClosing ? "bg-emerald-500" : "bg-[color:var(--brand)]"}`}
               style={{ width: `${(f.count / max) * 100}%` }}
             />
