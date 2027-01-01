@@ -9,9 +9,9 @@ import { fmtUSD } from "@/components/useActions";
 
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="bg-gray-50 rounded-lg p-4">
+    <div data-ga-tile className="bg-gray-50 rounded-lg p-4">
       <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">{label}</p>
-      <p className="text-2xl font-extrabold text-gray-900 tabular-nums mt-1">{value}</p>
+      <p data-ga-value className="text-2xl font-extrabold text-gray-900 tabular-nums mt-1">{value}</p>
       <p className="text-xs text-gray-500 mt-0.5">{sub}</p>
     </div>
   );

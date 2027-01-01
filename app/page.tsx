@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { GaDash } from "@/components/GaDash";
 import {
   RefreshCw, AlertCircle, Database, Flame, Bell, AlertTriangle,
   Trophy, Clock, TrendingUp, TrendingDown, Layers, Activity, ArrowRight,
@@ -72,12 +73,12 @@ function KpiTile({
     violet:  "border-[color:var(--violet)]",
   }[accent];
   return (
-    <div className={`bg-white rounded-xl shadow p-5 border-t-4 ${accentBorder}`}>
+    <div data-ga-tile className={`bg-white rounded-xl shadow p-5 border-t-4 ${accentBorder}`}>
       <div className="flex items-center gap-2 mb-1">
         {icon}
         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">{label}</p>
       </div>
-      <p className="text-3xl font-extrabold text-gray-900 tracking-tight">{value}</p>
+      <p data-ga-value className="text-3xl font-extrabold text-gray-900 tracking-tight">{value}</p>
       {sub && <div className="text-sm mt-1">{sub}</div>}
     </div>
   );
@@ -122,6 +123,7 @@ export default function Dashboard() {
 
   return (
     <main className="min-h-screen p-6 md:p-10">
+      <GaDash />
       {/* Header */}
       <div className="mb-6 flex items-start justify-between flex-wrap gap-4">
         <div className="flex items-center gap-3">
